@@ -81,7 +81,7 @@ const PwaInstallPrompt = () => {
       </div>
       <div className="flex-1 min-w-0">
         <p className="text-sm font-bold text-foreground">حمّل التطبيق</p>
-        <p className="text-xs text-muted-foreground">ثبّتي رواسخ على جهازك للوصول السريع</p>
+        <p className="text-xs text-muted-foreground">ثبّت رواسخ على جهازك للوصول السريع</p>
       </div>
       <button
         onClick={handleInstall}
