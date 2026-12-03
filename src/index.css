@@ -1150,3 +1150,10 @@
   color: hsl(var(--gold-strong));
   font-weight: 700;
 }
+
+/* Legacy article HTML stores heading colours as inline hsl(var(--ink)) tokens,
+   which stay dark in dark mode. Inline styles beat utility classes, so force a
+   readable heading colour for the dark theme. */
+.dark .article-rich :is(h1, h2, h3, h4, h5, h6) {
+  color: hsl(var(--foreground)) !important;
+}

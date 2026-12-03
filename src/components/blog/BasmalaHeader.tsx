@@ -15,7 +15,7 @@ const BasmalaHeader = () => {
         aria-hidden="true"
         className="hidden h-px w-12 bg-gradient-to-l from-gold/50 to-transparent sm:block lg:w-16"
       />
-      <p className="text-[22px] font-semibold leading-[1.9] text-ink sm:text-[26px]">
+      <p className="text-[22px] font-semibold leading-[1.9] text-ink dark:text-foreground sm:text-[26px]">
         بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
       </p>
       <span

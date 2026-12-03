@@ -150,7 +150,7 @@ const ArticleBlocks = ({ blocks, className }: Props) => {
               return (
                 <div key={block.id} className="mt-10 mb-4 scroll-mt-28" style={{ textAlign: block.align }}>
                   <h2
-                    className="text-2xl font-bold leading-[1.6] text-ink md:text-[28px]"
+                    className="text-2xl font-bold leading-[1.6] text-ink dark:text-foreground md:text-[28px]"
                     dangerouslySetInnerHTML={{ __html: renderArticleInline(block.text, context) }}
                   />
                   <span
@@ -162,7 +162,7 @@ const ArticleBlocks = ({ blocks, className }: Props) => {
             return (
               <h3
                 key={block.id}
-                className="mt-7 mb-3 scroll-mt-28 text-xl font-bold leading-[1.6] text-ink"
+                className="mt-7 mb-3 scroll-mt-28 text-xl font-bold leading-[1.6] text-ink dark:text-foreground"
                 style={{ textAlign: block.align }}
                 dangerouslySetInnerHTML={{ __html: renderArticleInline(block.text, context) }}
               />
@@ -263,7 +263,7 @@ const ArticleBlocks = ({ blocks, className }: Props) => {
                 className="mt-12 scroll-mt-28 rounded-2xl border border-border bg-muted/30 p-5 md:p-6"
               >
                 <h3
-                  className="mb-4 text-lg font-bold text-ink"
+                  className="mb-4 text-lg font-bold text-ink dark:text-foreground"
                   dangerouslySetInnerHTML={{ __html: renderArticleInline(block.title || "الهوامش", context) }}
                 />
                 <ol className="m-0 list-none space-y-3 p-0 text-[14px] leading-8 text-muted-foreground">
@@ -298,7 +298,7 @@ const ArticleBlocks = ({ blocks, className }: Props) => {
             return (
               <section key={block.id} className="mt-12 scroll-mt-28 border-t border-border pt-8">
                 <h3
-                  className="mb-4 text-lg font-bold text-ink"
+                  className="mb-4 text-lg font-bold text-ink dark:text-foreground"
                   dangerouslySetInnerHTML={{ __html: renderArticleInline(block.title || "المراجع", context) }}
                 />
                 {block.intro?.trim() && (
@@ -374,7 +374,7 @@ const ArticleBlocks = ({ blocks, className }: Props) => {
             if (!block.text.trim()) return null;
             return (
               <section key={block.id} className="mt-10 border-t border-border pt-8">
-                <h2 className="mb-4 flex items-center gap-2 text-2xl font-bold text-ink">
+                <h2 className="mb-4 flex items-center gap-2 text-2xl font-bold text-ink dark:text-foreground">
                   <CheckCircle2 className="h-6 w-6 text-gold" />
                   <span
                     dangerouslySetInnerHTML={{

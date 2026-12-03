@@ -703,7 +703,7 @@ export function blocksToHtml(blocks: ArticleBlock[]): string {
       switch (block.type) {
         case "heading": {
           const tag = block.level === 2 ? "h2" : "h3";
-          return `<${tag} class="${block.level === 2 ? "mt-10 mb-4 text-2xl font-bold leading-[1.6] text-ink" : "mt-7 mb-3 text-xl font-bold leading-[1.6] text-ink"}" style="${alignStyle(block.align)}">${renderArticleInline(block.text, context)}</${tag}>`;
+          return `<${tag} class="${block.level === 2 ? "mt-10 mb-4 text-2xl font-bold leading-[1.6] text-ink dark:text-foreground" : "mt-7 mb-3 text-xl font-bold leading-[1.6] text-ink dark:text-foreground"}" style="${alignStyle(block.align)}">${renderArticleInline(block.text, context)}</${tag}>`;
         }
         case "paragraph":
           return `<p class="mb-5 text-[16.5px] leading-[2.05] text-foreground/85" style="${alignStyle(block.align)}">${renderArticleInline(block.text, context)}</p>`;
@@ -729,7 +729,7 @@ export function blocksToHtml(blocks: ArticleBlock[]): string {
               return `<li id="fn-${anchor}" class="flex scroll-mt-28 items-start gap-2.5"><span class="mt-1.5 inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-gold/15 px-1.5 text-[11px] font-bold leading-none text-gold-strong">${escapeArticleHtml(number)}</span><span class="flex-1">${renderArticleInline(note.text, context)} <a href="#fnref-${anchor}" class="text-primary no-underline" title="العودة إلى موضع الهامش">↩</a></span></li>`;
             })
             .join("");
-          return `<section class="mt-12 rounded-2xl border border-border bg-muted/30 p-5 md:p-6"><h3 class="mb-4 text-lg font-bold text-ink" style="${alignStyle("right")}">${renderArticleInline(block.title || "الهوامش", context)}</h3><ol class="m-0 list-none space-y-3 p-0 text-[14px] leading-8 text-muted-foreground">${items}</ol></section>`;
+          return `<section class="mt-12 rounded-2xl border border-border bg-muted/30 p-5 md:p-6"><h3 class="mb-4 text-lg font-bold text-ink dark:text-foreground" style="${alignStyle("right")}">${renderArticleInline(block.title || "الهوامش", context)}</h3><ol class="m-0 list-none space-y-3 p-0 text-[14px] leading-8 text-muted-foreground">${items}</ol></section>`;
         }
         case "references": {
           const refs = collectReferences(ordered).filter((ref) => ref.blockId === block.id);
@@ -747,12 +747,12 @@ export function blocksToHtml(blocks: ArticleBlock[]): string {
               return `<div class="mt-5">${group.title.trim() ? `<h4 class="mb-2 text-sm font-bold text-gold-strong">${renderArticleInline(group.title, context)}</h4>` : ""}<ol start="${groupRefs[0].number}" class="space-y-1 ps-6 text-[14px] leading-8 text-muted-foreground" style="list-style-type:${block.numbering === "arabic" ? "arabic-indic" : "decimal"}">${items}</ol></div>`;
             })
             .join("");
-          return `<section class="mt-12 border-t border-border pt-8"><h3 class="mb-4 text-lg font-bold text-ink">${renderArticleInline(block.title || "المراجع", context)}</h3>${block.intro?.trim() ? `<p class="mb-3 text-[13.5px] leading-7 text-muted-foreground">${renderArticleInline(block.intro, context)}</p>` : ""}${groups}</section>`;
+          return `<section class="mt-12 border-t border-border pt-8"><h3 class="mb-4 text-lg font-bold text-ink dark:text-foreground">${renderArticleInline(block.title || "المراجع", context)}</h3>${block.intro?.trim() ? `<p class="mb-3 text-[13.5px] leading-7 text-muted-foreground">${renderArticleInline(block.intro, context)}</p>` : ""}${groups}</section>`;
         }
         case "summary":
           return `<aside class="my-8 rounded-2xl border border-gold/30 bg-gold-soft/30 p-6"><h2 class="mb-3 text-lg font-bold text-gold-strong">${renderArticleInline(block.title || "الخلاصة", context)}</h2><div class="text-[16px] leading-8 text-foreground/85">${renderArticleInline(block.text, context)}</div></aside>`;
         case "conclusion":
-          return `<section class="mt-10 border-t border-border pt-8"><h2 class="mb-4 text-2xl font-bold text-ink">${renderArticleInline(block.title || "الخاتمة", context)}</h2><div class="text-[16.5px] leading-[2.05] text-foreground/85">${renderArticleInline(block.text, context)}</div></section>`;
+          return `<section class="mt-10 border-t border-border pt-8"><h2 class="mb-4 text-2xl font-bold text-ink dark:text-foreground">${renderArticleInline(block.title || "الخاتمة", context)}</h2><div class="text-[16.5px] leading-[2.05] text-foreground/85">${renderArticleInline(block.text, context)}</div></section>`;
         case "decoration":
           return decorationHtml(block);
       }
