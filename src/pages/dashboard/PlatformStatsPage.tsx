@@ -335,7 +335,7 @@ const PlatformStatsPage = () => {
             description="الدورات التدريبية والمنتجات يومياً"
           />
           <CardContent className="pt-6">
-            <ResponsiveContainer width="100%" height={300}>
+            <ResponsiveContainer width="100%" height={300} style={{ direction: "ltr" }}>
               <AreaChart data={revenue30d}>
                 <defs>
                   <linearGradient id="revCourses" x1="0" y1="0" x2="0" y2="1">
@@ -369,7 +369,7 @@ const PlatformStatsPage = () => {
               description="آخر 30 يوم"
             />
             <CardContent className="pt-6">
-              <ResponsiveContainer width="100%" height={250}>
+              <ResponsiveContainer width="100%" height={250} style={{ direction: "ltr" }}>
                 <LineChart data={signups30d}>
                   <CartesianGrid stroke="hsl(var(--border))" strokeDasharray="3 3" vertical={false} opacity={0.6} />
                   <XAxis dataKey="date" tick={AXIS_TICK} interval={4} axisLine={false} tickLine={false} />
@@ -389,7 +389,7 @@ const PlatformStatsPage = () => {
               description="حسب الدور"
             />
             <CardContent className="pt-6">
-              <ResponsiveContainer width="100%" height={250}>
+              <ResponsiveContainer width="100%" height={250} style={{ direction: "ltr" }}>
                 <PieChart>
                   <Pie
                     data={usersByRole}
@@ -422,7 +422,7 @@ const PlatformStatsPage = () => {
               description="عدد العناصر في كل قسم"
             />
             <CardContent className="pt-6">
-              <ResponsiveContainer width="100%" height={250}>
+              <ResponsiveContainer width="100%" height={250} style={{ direction: "ltr" }}>
                 <BarChart data={contentMix} layout="vertical">
                   <CartesianGrid stroke="hsl(var(--border))" strokeDasharray="3 3" horizontal={false} opacity={0.6} />
                   <XAxis type="number" tick={AXIS_TICK} axisLine={false} tickLine={false} />
@@ -446,7 +446,7 @@ const PlatformStatsPage = () => {
               description="آخر 7 أيام"
             />
             <CardContent className="pt-6">
-              <ResponsiveContainer width="100%" height={250}>
+              <ResponsiveContainer width="100%" height={250} style={{ direction: "ltr" }}>
                 <BarChart data={activity7d}>
                   <CartesianGrid stroke="hsl(var(--border))" strokeDasharray="3 3" vertical={false} opacity={0.6} />
                   <XAxis dataKey="date" tick={AXIS_TICK} axisLine={false} tickLine={false} />
@@ -511,7 +511,7 @@ const PlatformStatsPage = () => {
               description="دورات تدريبية vs منتجات"
             />
             <CardContent className="pt-6">
-              <ResponsiveContainer width="100%" height={250}>
+              <ResponsiveContainer width="100%" height={250} style={{ direction: "ltr" }}>
                 <RadialBarChart innerRadius="30%" outerRadius="100%" data={salesMix} startAngle={90} endAngle={-270}>
                   <RadialBar dataKey="value" background={{ fill: "hsl(var(--muted))" }} cornerRadius={10}>
                     {salesMix.map((entry, i) => (
